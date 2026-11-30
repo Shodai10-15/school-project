@@ -553,6 +553,29 @@ h2{font-size:calc(var(--u)*3.6 + 10px);line-height:1.25;margin:0 0 calc(var(--u)
 .kizuki.on{opacity:1;transform:translate(-50%,0)}
 .kizuki.good{background:var(--lime);color:#14170a}
 
+/* --- declutter --- */
+.cnode>div{gap:0}
+.cnode b{position:absolute;white-space:nowrap;font-size:calc(var(--u)*1.1 + 8px);display:flex;align-items:center;gap:6px}
+.cnode b em{font-style:normal;font-family:var(--mono);font-size:.8em;width:1.5em;height:1.5em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:var(--sub)}
+.cnode.on b em{background:var(--violet);color:#120a2a}
+.cnode.done b em{background:var(--lime);color:#14170a}
+.cnode[data-k="0"] b{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.cnode[data-k="1"] b{left:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+.cnode[data-k="2"] b{right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+.ccenter{inset:28%!important}
+.lap{font-family:var(--font)!important;font-weight:700;font-size:calc(var(--u)*1.8 + 8px)!important;color:var(--ink)!important;letter-spacing:0!important}
+.cring2 #chevs{display:none}
+.evosteps{display:none}
+.cycle{margin-top:calc(var(--u)*2.4)}
+
+/* simplify */
+.lap{font-family:var(--font)!important;font-weight:700;font-size:calc(var(--u)*2 + 10px)!important;color:var(--ink)!important;letter-spacing:0!important}
+.cnode b{font-size:calc(var(--u)*1.1 + 8px)}
+.cnode[data-k="0"] b{position:absolute;bottom:100%;margin-bottom:4px}
+.cnode[data-k="0"]>div{flex-direction:column-reverse}
+.hleft .say{min-height:0!important;padding:8px 14px}
+.evowin .vbadge{font-size:14px;padding:3px 12px}
+
 /* ===== code -> page ===== */
 .src{font-family:var(--mono);font-size:max(.36em,13px);font-weight:400;color:var(--lime);letter-spacing:0;white-space:nowrap;background:rgba(200,244,58,.07);border:1px solid rgba(200,244,58,.25);padding:.15em .6em;border-radius:6px;display:inline-block;vertical-align:middle;line-height:1.5}
 .src .tg{color:var(--sky)}
@@ -959,6 +982,7 @@ body.retro .retrobadge{display:inline-block}
       <div class="fn" id="n-R" style="left:80%;top:82%"><div class="circ"><i class="ic" data-i="back"></i></div><div class="lab">差し戻し</div></div>
       <div class="token" id="token"><i class="ic" data-i="doc"></i></div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -972,7 +996,6 @@ body.retro .retrobadge{display:inline-block}
       <div class="lnode sq" id="l2"><div class="circ"><i class="ic" data-i="shield"></i></div>担当の先生がチェック<span class="stamp" id="okstamp">OK!</span></div>
       <svg class="larr sq draw" viewBox="0 0 100 30"><path pathLength="100" d="M2 15H94 M84 6l10 9-10 9"/></svg>
       <div class="lnode sq" id="l3"><div class="circ"><i class="ic rocket" id="rocket" data-i="rocket"></i></div>公開！</div>
-    </div>
     </div>
     <div class="after">
       <div class="pill sq"><i class="ic" data-i="people"></i>先生がWebアプリにして、みんなが使える</div>
@@ -1026,11 +1049,11 @@ body.retro .retrobadge{display:inline-block}
       <div class="hleft">
         <div class="cycle b pop" id="cycle">
           <svg class="cring2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><path id="litarc" d=""/><g id="chevs"></g></svg>
-          <div class="cnode" data-k="0" style="--a:-90deg"><div><div class="cc"><i class="ic" data-i="chat"></i></div><b>① 頼む</b></div></div>
-          <div class="cnode" data-k="1" style="--a:30deg"><div><div class="cc"><i class="ic" data-i="play"></i></div><b>② 動かす</b></div></div>
-          <div class="cnode" data-k="2" style="--a:150deg"><div><div class="cc"><i class="ic" data-i="eye"></i></div><b>③ 確かめる</b></div></div>
+          <div class="cnode" data-k="0" style="--a:-90deg"><div><div class="cc"><i class="ic" data-i="chat"></i></div><b><em>1</em>頼む</b></div></div>
+          <div class="cnode" data-k="1" style="--a:30deg"><div><div class="cc"><i class="ic" data-i="play"></i></div><b><em>2</em>動かす</b></div></div>
+          <div class="cnode" data-k="2" style="--a:150deg"><div><div class="cc"><i class="ic" data-i="eye"></i></div><b><em>3</em>確かめる</b></div></div>
           <div class="comet" id="comet"></div>
-          <div class="ccenter"><span class="lap" id="lap">1周目</span><span id="ver">v0.0</span></div>
+          <div class="ccenter"><span class="lap" id="lap">スタート</span><span id="ver" hidden>v0.0</span></div>
         </div>
         <div class="phase b" id="phase">準備中</div>
         <div class="say b" id="say"><span class="who">あなた &gt;</span> <span id="saytxt"></span><span class="caret"></span></div>
@@ -1053,7 +1076,7 @@ body.retro .retrobadge{display:inline-block}
             <div class="kizuki" id="kizuki"><i class="ic" data-i="eye"></i><span id="kztxt"></span></div>
           </div>
         </div>
-        <div class="evosteps b"><span data-v="1">v0.1 とりあえず動く</span><span data-v="2">v0.2 見やすく</span><span data-v="3">v0.3 便利に</span><span data-v="4">v1.0 楽しく！</span></div>
+        <div class="evosteps b" hidden><span data-v="1">v0.1 とりあえず動く</span><span data-v="2">v0.2 見やすく</span><span data-v="3">v0.3 便利に</span><span data-v="4">v1.0 楽しく！</span></div>
         <p class="lastline b">理屈は、<span class="hl">後から</span>でOK。</p>
       </div>
     </div>
@@ -1273,7 +1296,6 @@ function go(i,introFrom){
   $('#progress i').style.width=((i+1)/scenes.length*100)+'%';
   dks.forEach((d,k)=>d.classList.toggle('on',k===i));dks[i].classList.add('seen');
   $('#count').textContent=(i+1)+'/'+scenes.length;
-  if(s.dataset.ai)later(()=>say(s.dataset.ai,6500),introFrom?1500:700);
   armIdle(i===0?(introFrom?4200:3000):9000);
   try{history.replaceState(null,'','#'+(i+1))}catch(e){}
 }
@@ -1659,7 +1681,9 @@ TIPS.push('このOSには、隠し要素が3つあるらしい…');
 
 /* ---------- greeting by time ---------- */
 function greet(){const h=new Date().getHours();return h<5?'夜ふかしだね！':h<11?'おはよう！':h<16?'こんにちは！':h<19?'放課後だね、おつかれさま！':'こんばんは！'}
-scenes[0].dataset.ai=greet()+' 下の「次へ」か → キーで進めるよ';
+
+
+(function(){const b=scenes[0].querySelector('.badge');if(b){const g=document.createElement('span');g.textContent=greet()+'　';g.style.color='var(--lime)';b.insertBefore(g,b.childNodes[1])}})();
 
 
 let booted=false;
