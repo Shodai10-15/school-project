@@ -458,6 +458,9 @@ h2{font-size:calc(var(--u)*3.6 + 10px);line-height:1.25;margin:0 0 calc(var(--u)
 #flow{--u:10px;position:absolute;left:0;top:0;width:1000px;height:420px;aspect-ratio:auto;margin:0;transform-origin:0 0}
 #flow .elab{font-size:14px}
 
+.jgrid{grid-template-columns:repeat(2,1fr)!important;max-width:760px!important}
+.jv{display:block;font-size:calc(var(--u)*1.3 + 8px);font-weight:700;color:var(--lime);margin-top:2px}
+
 .cta{white-space:nowrap;font-size:calc(var(--u)*3.4 + 10px)!important}
 .pill{white-space:nowrap;font-size:calc(var(--u)*1.15 + 8px)!important}
 
@@ -1088,17 +1091,15 @@ body.retro .retrobadge{display:inline-block}
   <div class="inner center">
     <h2 class="b">メンバー<span class="hl">募集</span></h2>
     <div class="jgrid">
-      <div class="jc b pop"><i class="ic" data-i="people"></i><div><b>対象</b><span class="tbd">決定次第記載</span></div></div>
-      <div class="jc b pop"><i class="ic" data-i="users"></i><div><b>募集人数</b><span class="tbd">決定次第記載</span></div></div>
-      <div class="jc b pop"><i class="ic" data-i="clock"></i><div><b>活動日時</b><span class="tbd">決定次第記載</span></div></div>
-      <div class="jc b pop"><i class="ic" data-i="doc"></i><div><b>応募方法</b><span class="tbd">決定次第記載</span></div></div>
-      <div class="jc b pop"><i class="ic" data-i="flag"></i><div><b>締切</b><span class="tbd">決定次第記載</span></div></div>
-      <div class="jc b pop"><i class="ic" data-i="shield"></i><div><b>担当</b><span class="tbd">決定次第記載</span></div></div>
+      <div class="jc b pop"><i class="ic" data-i="people"></i><div><b>対象</b><span class="jv">全校生徒</span></div></div>
+      <div class="jc b pop"><i class="ic" data-i="clock"></i><div><b>活動日時</b><span class="jv">昼休み</span></div></div>
+      <div class="jc b pop"><i class="ic" data-i="doc"></i><div><b>応募方法</b><span class="jv">Formsにて</span></div></div>
+      <div class="jc b pop"><i class="ic" data-i="shield"></i><div><b>担当</b><span class="jv">相馬先生</span></div></div>
     </div>
     <div class="cta b pop dec" id="cta">「あったらいいな」を、自分の手で。</div>
     <button class="go applybtn b pop" id="applybtn">応募してみる（体験版）▶</button>
-    <div class="setup" id="setup"><div class="sh"><i class="ic" data-i="cloud"></i><b>SchoolDX_Member_Setup.exe</b><button class="sx">✕</button></div><div class="sb"><div class="sbic"><i class="ic" data-i="spark"></i></div><div style="flex:1"><div class="sprog"><h3>School DX をセットアップしています</h3><div class="sstep"></div><div class="pbar"><i></i></div><div class="pct">0%</div></div><div class="sdone"><h3>✓ インストール完了！</h3><p>あなたは <b style="color:var(--lime)">School DX メンバー候補</b> になりました（体験版）。</p><p>本当の応募方法：<span class="tbd">決定次第記載</span></p><button class="go sok">OK</button></div></div></div></div>
-    <div class="issuer b">発信：<span class="tbd">担当教員名</span></div>
+    <div class="setup" id="setup"><div class="sh"><i class="ic" data-i="cloud"></i><b>SchoolDX_Member_Setup.exe</b><button class="sx">✕</button></div><div class="sb"><div class="sbic"><i class="ic" data-i="spark"></i></div><div style="flex:1"><div class="sprog"><h3>School DX をセットアップしています</h3><div class="sstep"></div><div class="pbar"><i></i></div><div class="pct">0%</div></div><div class="sdone"><h3>✓ インストール完了！</h3><p>あなたは <b style="color:var(--lime)">School DX メンバー候補</b> になりました（体験版）。</p><p>本当の応募は <b>Forms</b> から（担当：相馬先生）</p><button class="go sok">OK</button></div></div></div></div>
+    <div class="issuer b">発信：相馬先生</div>
   </div>
 </section>
 
@@ -1123,9 +1124,9 @@ body.retro .retrobadge{display:inline-block}
     <span class="tag-t b">先生方へ</span>
     <h2 class="b">2段階審査のまとめ</h2>
     <div class="lanes">
-      <div class="lane b left"><div class="lhead"><b>審査① 企画書</b><small>12月中旬（冬休み前）</small></div>
+      <div class="lane b left"><div class="lhead"><b>審査① 企画書</b><small>12月下旬（冬休み前）</small></div>
         <div class="steps"><div class="st">ふるい分け<small>担当教員：教育・学習目的か</small></div><span class="sa">→</span><div class="st">審議<small>目的外のみ：DXメンバー</small></div><span class="sa">→</span><div class="st">ルール①〜⑦の確認<small>担当教員</small></div><span class="sa">→</span><div class="st g">制作許可</div></div></div>
-      <div class="lane b left"><div class="lhead"><b>審査② 完成品</b><small>冬休み明け〜1月下旬</small></div>
+      <div class="lane b left"><div class="lhead"><b>審査② 完成品</b><small>1月下旬〜2月上旬</small></div>
         <div class="steps"><div class="st">ルール①〜⑦の確認<small>担当教員</small></div><span class="sa">→</span><div class="st g">デプロイ・順次公開</div></div></div>
     </div>
     <div class="tnote b">ふるい分けは、ルール①〜⑦の確認の前に行います。教育アプリであっても、企画書・完成品の両方で担当教員の審査を通ります。</div>
@@ -1135,10 +1136,9 @@ body.retro .retrobadge{display:inline-block}
 <section class="scene" data-title="先生方へ：お願い" data-icon="help" data-file="t-notes" data-ai="ご協力よろしくお願いします" data-teacher="1" data-hue="35">
   <div class="inner center">
     <span class="tag-t b">先生方へ</span>
-    <h2 class="b">お願い ／ 未決定事項</h2>
-    <div class="asks">
-      <div class="box b left"><h3><i class="ic" data-i="chatheart"></i>お願い</h3><ul><li>公開されたアプリを使って、フォームからフィードバックを（2月中旬に紹介します）</li><li>生徒からの質問や、気になるアプリは担当まで</li></ul></div>
-      <div class="box b right"><h3><i class="ic" data-i="help"></i>未決定事項</h3><ul><li>募集条件（対象・人数・活動日時・応募方法・締切）</li><li>企画書・完成品の提出方法</li><li>フィードバック用フォーム、公開URLの周知方法</li></ul></div>
+    <h2 class="b">先生方へのお願い</h2>
+    <div class="asks" style="grid-template-columns:1fr;max-width:760px">
+      <div class="box b left"><h3><i class="ic" data-i="chatheart"></i>お願い</h3><ul><li>公開されたアプリを使って、フォームからフィードバックを（2月下旬に紹介します）</li><li>生徒からの質問や、気になるアプリは担当まで</li></ul></div>
     </div>
   </div>
 </section>
@@ -1487,11 +1487,11 @@ $('#relaunch').onclick=()=>{clearRun();runId++;hooks.launch(scenes[cur],runId)};
 
 /* ---------- 11 timeline ---------- */
 const PH=[
- {w:'11月下旬〜12月上旬',t:'集まる・考える',i:'bulb',s:'2026-11-16',e:'2026-12-10',it:['メンバー集め','ルールの説明','作り方（バイブコーディング）','企画書の作成・完成']},
- {w:'12月中旬（冬休み前）',t:'審査①',i:'doc',s:'2026-12-11',e:'2026-12-25',it:['企画書を提出','審査 → 承諾','差し戻しなら再提出']},
- {w:'12月中旬〜1月中旬',t:'作る',i:'wrench',s:'2026-12-11',e:'2027-01-15',it:['企画書が通った人からアプリ制作']},
- {w:'1月中旬〜下旬',t:'審査②・公開',i:'rocket',s:'2027-01-16',e:'2027-01-31',it:['完成品の審査','OKのものから順次公開','口コミ・フォームでフィードバック','アップデート']},
- {w:'2月中旬',t:'みんなに届ける',i:'megaphone',s:'2027-02-01',e:'2027-02-28',it:['アプリ一覧を校内に掲示','先生・生徒のフィードバックを紹介']}
+ {w:'12月中旬',t:'集まる・考える',i:'bulb',s:'2026-12-01',e:'2026-12-20',it:['メンバー集め','ルールの説明','作り方（バイブコーディング）','企画書の作成・完成']},
+ {w:'12月下旬（冬休み前）',t:'審査①',i:'doc',s:'2026-12-21',e:'2026-12-25',it:['企画書を提出','審査 → 承諾','差し戻しなら再提出']},
+ {w:'12月下旬〜1月下旬',t:'作る',i:'wrench',s:'2026-12-21',e:'2027-01-25',it:['企画書が通った人からアプリ制作']},
+ {w:'1月下旬〜2月上旬',t:'審査②・公開',i:'rocket',s:'2027-01-26',e:'2027-02-10',it:['完成品の審査','OKのものから順次公開','口コミ・フォームでフィードバック','アップデート']},
+ {w:'2月下旬',t:'みんなに届ける',i:'megaphone',s:'2027-02-11',e:'2027-02-28',it:['アプリ一覧を校内に掲示','先生・生徒のフィードバックを紹介']}
 ];
 const FR=[.03,.27,.5,.73,.97];
 function nowIdx(){const n=new Date();for(let k=0;k<PH.length;k++){if(n<=new Date(PH[k].e+'T23:59:59'))return k}return PH.length-1}
