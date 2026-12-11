@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京都アプリ 作り直し案（和モダン）</title>
+<meta name="claude:search" content="修学旅行の事前学習サイト「朝10分、京都を知る。」を、余白と明朝体を主役にした和モダンの編集デザインで作り直した試作。タブレットでスクロールせずに、教材・コラム・世界遺産を選べる。">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* デザイン原則：色は3つ（墨・和紙・朱）＋深緑は面にだけ／余白は8の倍数／影と絵文字は使わない */
+:root{--paper:#f3eee2;--ink:#1d211e;--sub:#5b605a;--rule:#cfc7b4;--shu:#b3361f;--pine:#1f3a30;--s:clamp(12px,2.2vmin,24px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:"Zen Kaku Gothic New","BIZ UDPGothic","Hiragino Sans",Meiryo,sans-serif}
+.mi{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:left}
+:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:var(--s) calc(var(--s)*2);border-bottom:1px solid var(--rule);min-height:56px}
+header .t{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.14em}
+.seal{width:28px;height:28px;background:var(--shu);color:#fff;display:grid;place-items:center;font-size:16px;border-radius:2px}
+.hb{font-size:15px;padding:12px 4px;min-height:44px;letter-spacing:.08em}
+.hb:hover{color:var(--shu)}
+main{flex:1;min-height:0;padding:calc(var(--s)*1.5) calc(var(--s)*2);display:flex;flex-direction:column;gap:calc(var(--s)*1.2);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){main{animation:none}}
+h1{font-weight:500;font-size:clamp(22px,4vmin,34px);letter-spacing:.12em}
+.kick{font-size:13px;letter-spacing:.3em;color:var(--sub)}
+/* home */
+.home{flex-direction:row;gap:calc(var(--s)*3)}
+.hero{flex:1.05;display:flex;gap:calc(var(--s)*1.5);align-items:stretch;min-width:0}
+.vt{writing-mode:vertical-rl;font-weight:700;font-size:clamp(40px,11vmin,104px);line-height:1.25;letter-spacing:.08em}
+.vt span{color:var(--shu)}
+.lead{writing-mode:vertical-rl;align-self:flex-end;font-size:clamp(13px,2vmin,17px);letter-spacing:.2em;color:var(--sub);line-height:2}
+.menu{flex:1;display:flex;flex-direction:column;border-top:1px solid var(--ink);min-width:0}
+.row{flex:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--s)*1.2);border-bottom:1px solid var(--rule);padding:0 var(--s);transition:background .2s,color .2s}
+.row.main{flex:2;background:var(--pine);color:#f3eee2;border-bottom:0}
+.row:hover{background:var(--ink);color:var(--paper)}
+.row .tg{font-size:12px;letter-spacing:.3em;border:1px solid currentColor;padding:1px 8px;opacity:.7}
+.row .no{font-size:clamp(14px,2.2vmin,18px);letter-spacing:.2em;opacity:.7}
+.row b{display:block;font-weight:700;font-size:clamp(22px,4.6vmin,44px);letter-spacing:.1em}
+.row small{display:block;font-size:clamp(12px,1.9vmin,15px);letter-spacing:.14em;opacity:.75;margin-top:4px}
+.row .ar{font-size:clamp(22px,4vmin,36px)}
+/* lessons */
+.tabs{display:flex;gap:calc(var(--s)*2);border-bottom:1px solid var(--rule)}
+.tabs button{padding:12px 2px;min-height:48px;font-size:clamp(14px,2.2vmin,18px);letter-spacing:.1em;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--shu)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.grid.r1{grid-template-rows:1fr}
+.c{position:relative;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:calc(var(--s)*1.1);display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden;transition:background .2s,color .2s}
+.c:hover{background:var(--ink);color:var(--paper)}
+.c .n{font-weight:500;font-size:clamp(34px,8.5vmin,76px);line-height:1;color:var(--pine);letter-spacing:.02em}
+.c:hover .n{color:var(--paper)}
+.c .ty{font-size:clamp(11px,1.7vmin,14px);letter-spacing:.16em;color:var(--sub)}
+.c:hover .ty{color:#cfc7b4}
+.c strong{font-weight:700;font-size:clamp(15px,2.5vmin,21px);line-height:1.55}
+.hk{position:absolute;right:calc(var(--s)*.9);top:calc(var(--s)*.9);width:clamp(34px,5.6vmin,48px);height:clamp(34px,5.6vmin,48px);border:2px solid var(--shu);color:var(--shu);border-radius:3px;display:grid;place-items:center;font-size:clamp(10px,1.6vmin,13px);font-weight:700;line-height:1.15;text-align:center;letter-spacing:0}
+.c:hover .hk{color:#ffb4a5;border-color:#ffb4a5}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);letter-spacing:.1em}
+.go{border-bottom:1px solid var(--ink);padding:8px 2px;min-height:44px;font-size:15px;letter-spacing:.1em}
+.go:hover{color:var(--shu);border-color:var(--shu)}
+/* columns / world */
+.g3{grid-template-columns:repeat(3,1fr)}
+.g3 .c strong{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:clamp(20px,4vmin,34px);line-height:1.6;font-weight:700}
+.g3 .c{justify-content:flex-end;gap:var(--s)}
+.sites{flex:1;min-height:0;columns:3;column-gap:calc(var(--s)*2);list-style:none;border-top:1px solid var(--ink);padding-top:var(--s);counter-reset:s;column-fill:auto}
+.sites li{counter-increment:s;display:flex;gap:14px;padding:calc(var(--s)*.35) 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,2.5vmin,21px);break-inside:avoid;font-weight:700}
+.sites li::before{content:counter(s,decimal-leading-zero);font-family:"Shippori Mincho",serif;color:var(--shu);font-weight:500;letter-spacing:.1em}
+.about{margin:auto;max-width:30em;font-size:clamp(17px,2.8vmin,22px);line-height:2.1}
+/* 縦向き */
+@media(orientation:portrait){.c .n{font-size:clamp(28px,4.8vh,56px)}.c strong{font-size:clamp(14px,2.1vh,20px)}.c{padding:calc(var(--s)*.8)}.home{flex-direction:column;gap:calc(var(--s)*1.5)}.hero{flex:0 0 auto;max-height:34%}.vt{writing-mode:horizontal-tb;font-size:clamp(36px,8vmin,72px);line-height:1.3}.lead{display:none}.hero{flex-direction:column}.grid{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}.sites{columns:2}.tabs{gap:calc(var(--s)*1.2);overflow:hidden}.tabs button{font-size:clamp(12px,2vmin,16px)}}
+/* 地図 */
+.mapcol{flex:0 0 auto;height:100%;aspect-ratio:392/468;display:flex;flex-direction:column;gap:10px;min-width:0}
+.map{flex:1;min-height:0;width:100%;border:1px solid var(--rule);display:block;background:#f2eee2}
+.map .lb{font-family:"Shippori Mincho",serif;font-size:13px;font-weight:700;fill:#3a5243}
+.map .wl{font-weight:500;font-style:italic;fill:#5f8696}
+.pin{cursor:pointer}.pin .hit{fill:transparent}
+.pin .f{fill:var(--pine);stroke:#f3eee2;stroke-width:2;transition:fill .15s}
+.pin .d{fill:var(--pine)}.pin .l{stroke:var(--pine);stroke-width:1.5}
+.pin text{fill:#f3eee2;font-family:"Shippori Mincho",serif;font-weight:700;font-size:12px;pointer-events:none}
+.pin:hover .f,.pin[aria-pressed=true] .f{fill:var(--shu)}
+.pin[aria-pressed=true] .d{fill:var(--shu)}.pin[aria-pressed=true] .l{stroke:var(--shu)}
+.cap{flex:0 0 auto;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:8px;font-size:clamp(13px,2vmin,16px);letter-spacing:.08em;color:var(--sub)}
+.cap b{color:var(--ink);font-size:clamp(16px,2.6vmin,22px);margin-right:8px}
+.cap b i{font-style:normal;color:var(--shu);margin-right:8px}
+.cap a{border-bottom:1px solid var(--ink);padding:8px 2px;color:var(--ink);white-space:nowrap}
+.rt{flex:1;display:flex;flex-direction:column;gap:calc(var(--s)*1.2);min-width:0;min-height:0}
+.ttl{font-weight:700;font-size:clamp(26px,5.6vmin,50px);letter-spacing:.1em;line-height:1.3}
+.ttl span{color:var(--shu)}
+.ttl small{display:block;font-weight:500;font-size:clamp(12px,1.9vmin,16px);letter-spacing:.2em;color:var(--sub);margin-top:8px}
+.worldv{flex-direction:row;gap:calc(var(--s)*3)}
+.worldv .sites{columns:2}
+.sites li{cursor:pointer}.sites li[aria-current=true]{color:var(--shu)}
+@media(orientation:portrait){.home,.worldv{flex-direction:column}.home .mapcol,.worldv .mapcol{height:44%;width:auto;aspect-ratio:auto;align-self:center;max-width:100%}.home .mapcol .map,.worldv .mapcol .map{aspect-ratio:392/400;flex:1}.ttl{font-size:clamp(24px,4.4vh,44px)}.ttl small{display:none}.worldv .sites{columns:3;column-gap:16px}.worldv .sites li{font-size:clamp(13px,1.9vh,18px);gap:8px;padding:5px 0}.worldv .rt{gap:8px}}
+/* 読み物ページ */
+.rd{gap:calc(var(--s)*.9)}
+.rdtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rdtop .kick{font-size:13px}
+.pips{display:flex;gap:8px}
+.pips button{width:44px;height:36px;border:1px solid var(--rule);font-family:"Shippori Mincho",serif;font-size:15px;display:grid;place-items:center;text-align:center;color:var(--sub);border-radius:2px}
+.pips button[aria-current=step]{background:var(--pine);border-color:var(--pine);color:#f3eee2;font-weight:700}
+.pips button.done{color:var(--pine);border-color:var(--pine)}
+.rdbody{flex:1;min-height:0;display:grid;grid-template-columns:1.18fr 1fr;gap:calc(var(--s)*2.2)}
+.fig{min-height:0;display:flex;flex-direction:column;gap:8px}
+.fig .box{flex:1;min-height:0;border:1px solid var(--rule);background:#f3ead5;display:flex}
+.fig .box>svg{width:100%;height:100%;display:block;font-family:"Zen Kaku Gothic New","Hiragino Sans",Meiryo,sans-serif}
+.fig figcaption{font-size:clamp(11px,1.7vmin,14px);color:var(--sub);letter-spacing:.06em;line-height:1.6}
+.tx{min-height:0;display:flex;flex-direction:column;gap:calc(var(--s)*.7);overflow:auto}
+.tx .ch{font-size:13px;letter-spacing:.3em;color:var(--shu)}
+.tx h2{font-weight:700;font-size:clamp(20px,3.5vmin,32px);line-height:1.4;letter-spacing:.06em}
+.tx p{font-size:clamp(14px,2.3vmin,20px);line-height:1.95;letter-spacing:.03em}
+.tx p.sm{font-size:clamp(13px,1.9vmin,16px);color:var(--sub);line-height:1.7}
+.tx ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tx li{font-size:clamp(13px,2vmin,17px);line-height:1.75;border-top:1px solid var(--rule);padding-top:6px}
+.tx li b{color:var(--pine);margin-right:.8em}
+.clues{display:flex;gap:8px;flex-wrap:wrap}
+.clues button{border:1px solid var(--ink);min-height:44px;padding:6px 14px;font-size:clamp(13px,2vmin,16px);letter-spacing:.06em;border-radius:2px}
+.clues button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.clues button.seen::after{content:" ✓";color:var(--shu)}
+.obs{border-left:4px solid var(--shu);padding:6px 12px;font-size:clamp(13px,2vmin,17px);line-height:1.7;min-height:3.6em;background:#0000000a}
+.ok{align-self:flex-start;background:var(--shu);color:#fff;min-height:48px;padding:8px 22px;font-weight:700;letter-spacing:.1em;border-radius:2px}
+.ok:disabled{background:#c9c2b0;color:#fff}
+.sp .f{fill:var(--pine);stroke:#fff;stroke-width:4}.sp .h{fill:transparent}
+.sp text{fill:#fff;font-size:30px;font-weight:700;text-anchor:middle;pointer-events:none}
+.sp{cursor:pointer}.sp[aria-pressed=true] .f{fill:var(--shu)}
+.tr{opacity:0;transition:opacity .25s;pointer-events:none}.tr.on{opacity:1}
+.mk text{font-size:26px;font-weight:700;stroke:#fff;stroke-width:6;paint-order:stroke;text-anchor:middle}
+.rdnav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:8px}
+.rdnav button,.rdnav a{min-height:52px;padding:8px 22px;border:1px solid var(--ink);letter-spacing:.1em;font-weight:700;border-radius:2px;display:inline-flex;align-items:center}
+.rdnav .nx{background:var(--pine);border-color:var(--pine);color:#f3eee2}
+.rdnav button:disabled{opacity:.3}
+.rdnav span{font-size:14px;color:var(--sub);letter-spacing:.2em}
+.thumb{height:calc(100% - 22px);width:auto;aspect-ratio:392/400;margin:11px 0;border:1px solid var(--rule);background:#f2eee2}
+.row:hover .thumb{border-color:var(--paper)}
+@media(orientation:portrait){.rdbody{grid-template-columns:1fr;grid-template-rows:42% 1fr}.pips button{width:38px}}
+</style>
+</head>
+<body>
+<div id="app"><header><button class="hb" id="back">← もどる</button><span class="t mi" id="logo"><span class="seal">京</span>朝10分、京都を知る。</span><button class="hb" id="about">このサイトについて</button></header><main id="main"></main></div>
+<script>
+const BASE="https://kyoto-morning-study.ss21-education.chatgpt.site/";
+const L=`capital|🗺️|読み物|なぜ京都は日本の都になったのか？|山と川、道と都。地図から、京都が選ばれた理由を探ります。
+city-1000|🛕|読み物|1000年以上前の京都を、今も見られる？|今も立つ五重塔の写真を見て、この塔が建った時代をたどります。
+heritage|🏛️|文化遺産|そもそも世界遺産って何だろう？|京都の17の資産を例に、何をどう守るのかを考えます。
+heritage-photos|📷|写真図鑑|写真で巡る京都の世界遺産①|地図や写真一覧から選んで、世界遺産と京都の風景を巡ります。
+heritage-photos-2|🏯|写真図鑑|写真で巡る京都の世界遺産②|地図から二条城・龍安寺・天龍寺を巡り、庭と建物の違いを見ます。
+preservation|🔨|建物観察|昔の建物が今も残っているのはなぜ？|修理や再建を重ねて、建物が受け継がれる仕組みを見ます。
+grid|🧭|地図資料|京都の地図には秘密がある|碁盤の目、曲がる道、川を渡る橋。地図から街を読み解きます。
+daily-life|🏠|暮らし|昔の京都の人々はどう暮らしていた？|京町家の造りから、仕事と暮らしをのぞきます。
+traces|🪨|歴史|歴史はどこに残っている？|四条大橋から道をたどり、通りの名前や石碑から昔の街を探ります。
+craft|🧵|伝統文化・伝統産業|伝統を受け継ぐということ|西陣織と京友禅の写真から、模様が生まれる順番を比べます。
+food|🐟|食文化|食べ物から地域が見えてくる|海から運んだサバ、地下水を使った市場。食べ物の道をたどります。
+trade|🛍️|経済・商業|同じものでも、売り方を変えるのはなぜ？|いま飲みたい人と、おみやげを買いたい人。どう売る？
+tourism|🚶|観光・まちづくり|観光地で暮らす人々|同じ道を、旅する人と暮らす人はどう使う？
+entertainment|🎴|伝統芸能・芸術・娯楽|人々は何を楽しんできたのか？|花札と祇園祭から、昔の人の楽しみを考えます。
+firsts|🥬|街の仕組み|日本初の中央卸売市場って、何が新しかった？|街の店へ食べ物を届ける工夫を考えます。
+connections|💧|写真と水路|京都と私たちの生活はつながっている？|京都と琵琶湖をつなぐ水の道をたどります。
+time-travel|⏳|比較・探索|タイムスリップ！昔と今の京都|約100年前の街並みと近年の写真を見比べます。
+future|🔭|未来を考える|100年後の京都はどうなっている？|残したい景色と暮らしやすさを考えます。
+photo-detective|🔍|写真観察|写真から京都を読み解け！|写真の端、文字、写っていないところから、見学のヒントを探します。
+challenge|❓|資料クイズ|京都ものしりチャレンジ|鳥居や10円玉、京都駅。見慣れたものの背景を探ります。`.split("\n").map(s=>s.split("|"));
+const G=[["京都を知る基礎編",0,8],["興味を広げる特集",8,14],["京都の意外な一面",14,16],["楽しみながら知る京都",16,20]];
+const $=s=>document.querySelector(s),m=$("#main");
+const lk=(q,c,h)=>`<a class="${c}" target="_blank" rel="noopener" href="${BASE}${q}">${h}</a>`;
+const PIN=[["kamigamo","上賀茂神社",185,54,185,54],["shimogamo","下鴨神社",218,93,218,93],["toji","東寺",176,199,173,217],["kiyomizu","清水寺",237,173,237,173],["enryaku","延暦寺",329,35,329,35],["daigo","醍醐寺",293,253,293,253],["ninna","仁和寺",121,107,104,124],["byodo","平等院",274,365,250,378],["ujigami","宇治上神社",281,360,303,351],["kozan","高山寺",63,54,63,54],["saiho","西芳寺（苔寺）",72,178,72,178],["tenryu","天龍寺",57,133,57,133],["rokuon","金閣寺",146,92,167,98],["jisho","銀閣寺",259,114,259,114],["ryoan","龍安寺",129,101,133,77],["hongan","西本願寺",182,180,161,179],["nijo","二条城",177,138,177,138]];
+const BASEMAP='<g aria-hidden="true"><rect width="392" height="400" fill="#f2eee2"/><path d="M0 0H279L252 22 226 28 201 16 178 34 161 47 123 54 110 72 85 85 63 108 45 147 44 173 19 205 0 201Z" fill="#dce8d5"/><path d="M392 0H303L298 25 317 47 312 79 291 112 296 145 282 177 302 204 326 217 335 249 360 271 365 306 392 322Z" fill="#dce8d5"/><path d="M392 0H383L375 25 380 45 372 68 392 82Z" fill="#bcdde4"/><path d="M6 56Q23 91 50 124T75 175Q86 218 119 250T158 305M190 2Q194 49 217 80Q210 105 222 130Q225 153 212 180T187 232Q170 262 158 305M392 296Q367 310 351 331T301 345Q280 352 273 362T235 350Q200 323 158 305" fill="none" stroke="#8fb9c7" stroke-width="3" stroke-linecap="round"/><path d="M158 305Q144 330 122 356T61 400" fill="none" stroke="#8fb9c7" stroke-width="4"/><text class="lb" x="130" y="224">京都市街</text><text class="lb" x="319" y="73">大津</text><text class="lb" x="277" y="398">宇治</text><text class="lb wl" x="347" y="104">琵琶湖</text><text class="lb wl" x="227" y="139">鴨川</text><text class="lb wl" x="304" y="321">宇治川</text><text class="lb wl" x="34" y="230">桂川</text><text class="lb" x="15" y="24">↑ 北</text></g>';
+let sel=-1;
+function mapHTML(){return `<div class="mapcol"><svg class="map" viewBox="0 0 392 400" role="group" aria-label="世界遺産17か所の見取り図">${BASEMAP}${PIN.map((q,i)=>`<g class="pin" data-pin="${i}" role="button" tabindex="0" aria-label="${i+1}. ${q[1]}" aria-pressed="false"><line class="l" x1="${q[2]}" y1="${q[3]}" x2="${q[4]}" y2="${q[5]}"/><circle class="d" cx="${q[2]}" cy="${q[3]}" r="3"/><circle class="hit" cx="${q[4]}" cy="${q[5]}" r="21"/><circle class="f" cx="${q[4]}" cy="${q[5]}" r="13"/><text x="${q[4]}" y="${q[5]+4.5}" text-anchor="middle">${i+1}</text></g>`).join("")}</svg><div class="cap" id="cap"></div></div>`}
+function capDraw(){const c=$("#cap");if(!c)return;c.innerHTML=sel<0?`<span>点を押すと、世界遺産の名前が出ます</span>`:`<span><b class="mi"><i>${sel+1}</i>${PIN[sel][1]}</b></span>${lk("?lesson=heritage","","世界遺産の回へ →").replace('class=""','')}`}
+function pinWire(){m.querySelectorAll(".pin").forEach(g=>{const f=()=>{sel=+g.dataset.pin;m.querySelectorAll(".pin").forEach(x=>x.setAttribute("aria-pressed",x===g));m.querySelectorAll(".sites li").forEach((l,i)=>l.setAttribute("aria-current",i===sel));capDraw()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+ m.querySelectorAll(".sites li").forEach((l,i)=>l.onclick=()=>m.querySelectorAll(".pin")[i].dispatchEvent(new Event("click")));capDraw();
+ if(sel>=0){m.querySelectorAll(".pin")[sel]?.setAttribute("aria-pressed","true");m.querySelectorAll(".sites li")[sel]?.setAttribute("aria-current","true")}}
+const CAP="<svg viewBox=\"0 0 900 540\" role=\"img\" aria-label=\"京都の地形の模式図\"><rect width=\"900\" height=\"540\" fill=\"#f3ead5\"/><path fill=\"#b8cda6\" d=\"M0 0H900V73L850 60 807 85 751 73 722 128 683 151 665 235 638 270 614 240 606 171 582 98 545 96 529 118 505 118 485 156 473 201 443 229 405 222 382 244 335 237 305 281 267 283 229 318 169 300 139 335 82 326 44 351 0 345Z\"/><path fill=\"#c8d9b4\" d=\"M900 382L851 361 809 384 754 351 713 381 691 425 660 447 650 500 604 531 576 540H900Z\"/><path fill=\"#b8cda6\" d=\"M900 148L869 144 850 179 816 216 798 250 770 270 735 242 718 221 711 269 731 304 765 311 800 328 850 312 900 302Z\"/><path fill=\"#bed9e2\" stroke=\"#608a9a\" stroke-width=\"2\" d=\"M791 64L818 42 834 65 833 93 816 112 804 122 791 146 768 166 752 191 735 206 724 200 733 177 719 166 737 141 753 128 757 105 775 101Z\"/><path fill=\"#bed9e2\" stroke=\"#608a9a\" stroke-width=\"2\" d=\"M0 394L53 397 82 414 113 413 146 427 164 447 195 452 210 473 191 489 169 491 160 514 134 540H0Z\"/><g fill=\"none\" stroke=\"#4889a1\" stroke-linecap=\"round\" stroke-width=\"5\"><path d=\"M478 72Q478 118 499 136T503 191Q505 226 531 239T526 281L494 310\"/><path d=\"M577 71Q597 95 592 123T585 169Q580 195 560 219T528 249\"/><path d=\"M731 200Q740 223 718 243T668 263Q634 269 600 290T494 310\"/><path d=\"M653 425Q650 389 609 368T555 338L494 310\"/><path d=\"M494 310Q451 317 425 343T368 369Q328 376 303 403T257 422L189 454\"/></g><g fill=\"#294636\" font-size=\"22\" font-weight=\"700\"><text x=\"477\" y=\"59\">丹波の山地</text><text x=\"788\" y=\"167\" fill=\"#286778\">琵琶湖</text><text x=\"416\" y=\"182\" fill=\"#286778\">桂川</text><text x=\"598\" y=\"136\" fill=\"#286778\">鴨川</text><text x=\"640\" y=\"291\" fill=\"#286778\">宇治川</text><text x=\"303\" y=\"357\" fill=\"#286778\">淀川</text><text x=\"54\" y=\"478\" fill=\"#286778\">大阪湾</text><text x=\"206\" y=\"485\">大阪方面</text><text x=\"597\" y=\"479\">奈良方面</text><text x=\"850\" y=\"53\">北</text></g><path d=\"M860 90V61L853 69M860 61L867 69\" fill=\"none\" stroke=\"#294636\" stroke-width=\"3\"/>@@</svg>",MAPS="<svg viewBox=\"0 0 870 570\" role=\"img\" aria-label=\"平安京と周辺の地形の模式図\"><rect width=\"870\" height=\"570\" fill=\"#efede0\"/><path d=\"M0 0H870V180L805 145L755 180L695 126L625 82L553 116L480 76L411 110L348 64L273 122L197 96L147 164L77 118L0 171Z\" fill=\"#bccea9\"/><path d=\"M0 118L77 118L147 164L117 239L153 277L105 356L78 459L0 497Z M870 125L805 145L755 180L773 235L740 314L784 362L760 435L819 510L870 534Z\" fill=\"#bccea9\"/><path d=\"M208 87Q154 151 173 230T184 326Q172 387 229 434T375 537M647 72Q625 130 630 181T635 260Q650 317 615 385T543 473Q484 509 375 537L350 570\" fill=\"none\" stroke=\"#438199\" stroke-width=\"8\"/><rect x=\"269\" y=\"172\" width=\"282\" height=\"297\" fill=\"#f7f1d7\" stroke=\"#735a3b\" stroke-width=\"3\"/><path d=\"M316 172V469M363 172V469M457 172V469M504 172V469M269 222H551M269 271H551M269 320H551M269 369H551M269 419H551\" fill=\"none\" stroke=\"#aa9874\" stroke-width=\"2\"/><rect x=\"378\" y=\"172\" width=\"64\" height=\"74\" fill=\"#d6aa7d\" stroke=\"#735a3b\" stroke-width=\"2\"/><path d=\"M410 247V469\" stroke=\"#a63e31\" stroke-width=\"9\"/><circle cx=\"700\" cy=\"350\" r=\"7\" fill=\"#a63e31\"/><path d=\"M330 101V55M330 55L320 70M330 55L340 70\" stroke=\"#244638\" stroke-width=\"3\" fill=\"none\"/><g font-weight=\"bold\" fill=\"#244638\" font-size=\"23\"><text x=\"319\" y=\"45\">北</text><text x=\"35\" y=\"61\">平安京と周辺の地形</text><text x=\"452\" y=\"59\">北の山地</text><text x=\"25\" y=\"234\">西の山地</text><text x=\"777\" y=\"242\">東山</text><text x=\"292\" y=\"306\">右京</text><text x=\"464\" y=\"306\">左京</text><text x=\"453\" y=\"205\">大内裏</text><text x=\"375\" y=\"505\" fill=\"#8f392d\">朱雀大路</text><text x=\"196\" y=\"306\" fill=\"#2c657d\">桂川</text><text x=\"652\" y=\"257\" fill=\"#2c657d\">鴨川</text><text x=\"652\" y=\"388\">八坂の塔</text><text x=\"94\" y=\"536\" fill=\"#2c657d\">淀川・大阪湾方面</text></g></svg>",SHIJO="<svg viewBox=\"0 0 600 405\" role=\"img\" aria-label=\"四条大橋まわりの模式図\"><rect width=\"600\" height=\"405\" fill=\"#f4efdf\"/><path fill=\"#d8e4c8\" d=\"M517 0h83v405h-76l-25-60 13-44-17-55 18-40-21-49 18-46-11-53z\"/><path fill=\"none\" stroke=\"#b9cda9\" stroke-width=\"2\" d=\"M566 0l-13 55 15 58-20 42 14 50-13 45 16 50-16 55 18 50\"/><path fill=\"none\" stroke=\"#a9d0dd\" stroke-width=\"56\" d=\"M225-20q-8 95 1 199t1 250\"/><path fill=\"none\" stroke=\"#6c9fb3\" stroke-width=\"2\" d=\"M198 0q-8 80 0 178t1 228M253 0q-8 80 1 178t1 228\"/><path fill=\"none\" stroke=\"#e0d6bd\" stroke-width=\"10\" d=\"M31 136h152m-149 176h147M283 144h188M290 309h178M100 39v331M333 51v296M443 45v313\"/><path fill=\"none\" stroke=\"#c58652\" stroke-width=\"10\" stroke-linecap=\"round\" d=\"M25 211h449\"/><path fill=\"none\" stroke=\"#9c3d30\" stroke-width=\"14\" stroke-linecap=\"round\" d=\"M196 211h58\"/><path fill=\"none\" stroke=\"#9c3d30\" stroke-width=\"3\" d=\"M225 221v32h-34\"/><path fill=\"none\" stroke=\"#294b39\" stroke-width=\"3\" d=\"M545 72V44l-7 8m7-8 7 8\"/><circle cx=\"474\" cy=\"211\" r=\"8\" fill=\"#a64834\" stroke=\"#fff\" stroke-width=\"2\"/><g fill=\"#294636\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\"><text x=\"545\" y=\"35\">北</text><text x=\"226\" y=\"95\" fill=\"#22576c\">鴨川</text><text x=\"99\" y=\"196\" fill=\"#785331\">四条通</text><text x=\"338\" y=\"184\">祇園</text><text x=\"460\" y=\"187\">八坂神社</text><text x=\"546\" y=\"261\">東山</text><text x=\"104\" y=\"345\" font-size=\"19\">西・河原町側</text><text x=\"411\" y=\"345\" font-size=\"19\">東・祇園側</text></g><rect x=\"75\" y=\"231\" width=\"119\" height=\"43\" rx=\"7\" fill=\"#9c3d30\"/><text x=\"135\" y=\"259\" fill=\"white\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\">四条大橋</text></svg>";
+const THUMB='<svg class="thumb" viewBox="0 0 392 400" aria-hidden="true">'+BASEMAP.replace(/<text.*?<\/text>/g,"")+PIN.map(q=>`<circle cx="${q[4]}" cy="${q[5]}" r="9" fill="#1f3a30" stroke="#f2eee2" stroke-width="3"/>`).join("")+'</svg>';
+const SITES=[["①","大阪湾に近い平地",24,79],["②","淀川の近くの平地",45,62],["③","桂川と鴨川の間の平地",61.9,28.1],["④","琵琶湖の南側の平地",81,46],["⑤","奈良方面の平地",68,73]];
+const TER=[["淀川の河口と大阪湾に近い。海へ出やすい。","河口に近い低い平地が広がる。","図では、山地から離れた海側の平地にある。"],["淀川の本流に近く、舟で上下流へ行き来できる。","淀川に沿う平地。図では川が近いので、大水のときも考えたい。","図では、川沿いの向こうに山地がある。"],["東の鴨川と西の桂川から、南の淀川方面につながる。","二つの川の間にまとまった平地があり、道や建物を並べられる。","北・東・西に山があり、南が開けている。"],["琵琶湖の南にある。湖と、その先へ続く水路に注目。","湖の南側に平地がある。図では、湖と山地に挟まれたところにある。","湖の周辺にも山がある。山と湖の間で平地の広さを比べよう。"],["図の大きな川は、この候補より北側に見える。","奈良方面に続く平地にある。","南東側に山地が見える。"]];
+const OVER='<g class="tr" data-t="0" fill="none" stroke="#075a84" stroke-width="9" stroke-linecap="round"><path d="M478 72Q478 118 499 136T503 191Q505 226 531 239T526 281L494 310M577 71Q597 95 592 123T585 169Q580 195 560 219T528 249M731 200Q740 223 718 243T668 263Q634 269 600 290T494 310M494 310Q451 317 425 343T368 369Q328 376 303 403T257 422L189 454"/></g><g class="tr" data-t="1" fill="#e9aa37" fill-opacity=".45"><ellipse cx="553" cy="173" rx="23" ry="50"/><ellipse cx="402" cy="392" rx="164" ry="29" transform="rotate(-19 402 392)"/><ellipse cx="723" cy="297" rx="33" ry="21"/><ellipse cx="610" cy="428" rx="46" ry="31"/></g><g class="tr" data-t="2" fill="#34724b" fill-opacity=".4"><path d="M0 0H900V72L850 60 807 85 751 73 722 128 683 151 665 235 638 270 614 240 606 171 582 98 545 96 529 118 505 118 485 156 473 201 443 229 405 222 382 244 335 237 305 281 267 283 229 318 169 300 139 335 82 326 44 351 0 345Z"/><path d="M900 382L851 361 809 384 754 351 713 381 691 425 660 447 650 500 604 531 576 540H900Z"/></g>';
+const mk=(x,y,t,c)=>`<g class="mk" transform="translate(${x*9} ${y*5.4})"><circle r="11" fill="${c}" stroke="#fff" stroke-width="4"/><text y="-20" fill="${c}">${t}</text></g>`;
+const PGS=[
+{t:"はじめに"},
+{t:"都が動いた時代",fig:"c2",cap:"二つの都の位置関係を示す模式図。印は都全体の範囲ではなく、位置の目安。",p:["794年、桓武天皇（かんむてんのう）は長岡京から平安京へ都を移した。地図で選んだ地点と、実際に平安京が造られた地点は、冒頭の「平安京の場所を確認する」で見比べられる。都はその10年前にも、奈良の平城京から長岡京へ移っていた。","なぜ長岡京からまた移ったのか。理由は一つには絞れない。長岡京では政治をめぐる事件や水害があったと伝わる。ここでは、新しい都をつくる場所として、京都にどんな利点があったか見ていこう。"]},
+{t:"川と山から候補地を見る",fig:"m",cap:"平安京の区画、山地、河川と八坂の塔の位置関係を示した模式図。",p:["京都の平地は、北・東・西を山に囲まれ、南が開けている。こうした地形を盆地（ぼんち）という。東には鴨川（かもがわ）、西には桂川（かつらがわ）が流れている。川を下ると、淀川（よどがわ）を通って大阪湾方面につながる。","川があれば、舟で米や木材をまとめて運べる。広い平地には、役所や家を建て、道を通せる。ただし、川のそばや低い土地では、大雨で水があふれることがある。都をつくるなら、運びやすさと水害の両方を考えたい。"]},
+{t:"南北に一本、都を分ける大通り",fig:"m",cap:"平安京の区画、山地、河川と八坂の塔の位置関係を示した模式図。",p:["平安京は、東西およそ4.5キロ、南北およそ5.2キロ。北側に天皇が住み、政治を行う場所を造った。そこから南へ伸びる大通りが、朱雀大路（すざくおおじ）だ。道を直角に交わらせて町を区切る造りは、中国の都を参考にしたものだ。","天皇が北側から南を向くと、左手は東、右手は西になる。そのため、都の東側は左京（さきょう）、西側は右京（うきょう）と呼ばれた。地図を見て迷ったら、地図の北側に立って南を向くつもりで考えてみよう。"]},
+{t:"1000年以上のあいだに、中心も変わる",fig:"m",cap:"地図で「八坂の塔」を探してみよう。（本番は八坂の塔の写真が入る場所）",p:["今の京都には、四条通や五条通など、平安京を思わせる通りの名前が残っている。ただし、今の道がすべて当時と同じ場所にあるわけではない。街は時代とともに広がり、にぎわう場所も変わってきた。","地図で八坂の塔を探すと、平安京を囲む線より東にある。今の京都で有名な場所が、すべて昔の都の中にあったわけではない。"]},
+{t:"現地で見るなら",fig:"s",cap:"赤で示した橋が四条大橋。橋を東に渡ると祇園へ。さらに東に八坂神社と東山がある。",p:["四条大橋（しじょうおおはし）では、同じ場所から川と山の方向が分かる。橋の下を流れるのが鴨川。祇園・八坂神社へ向かう東側に、東山がある。まずこの二つを見つけよう。","ここで見ると、町をつくれる平らな土地のすぐそばに川と山があることが実感できる。橋を通らない班は、このページの地図で四条大橋の赤い印から東へ指でたどり、鴨川と東山の間に祇園があることを確かめよう。"]}];
+let R={pg:0,site:null,seen:new Set(),clue:-1,rev:false};
+function figHTML(pg){const d=PGS[pg];
+ if(pg===0){const mp=SITES.map((q,i)=>`<g class="sp" data-site="${i}" role="button" tabindex="0" aria-label="${q[0]}、${q[1]}" aria-pressed="${R.site===i}" transform="translate(${q[2]*9} ${q[3]*5.4})"><circle class="h" r="44"/><circle class="f" r="27"/><text y="10">${q[0]}</text></g>`).join("");
+  return CAP.replace("@@",OVER+(R.rev?mk(61.9,28.1,"平安京","#a63e31")+mk(52.5,42,"長岡京","#1f6a9a"):"")+mp)}
+ if(d.fig==="c2")return CAP.replace("@@",mk(61.9,28.1,"平安京","#a63e31")+mk(52.5,42,"長岡京","#1f6a9a"));
+ return d.fig==="m"?MAPS:SHIJO}
+function txHTML(pg){const d=PGS[pg];
+ if(pg===0){
+  if(R.rev)return `<div class="ch">はじめに</div><h2 class="mi">ここが794年の平安京</h2><p class="sm">赤が平安京、青がその前の都・長岡京の中心（長岡宮）の目安。平安京の南西にあるよ。</p><ul><li><b>川</b>東に鴨川、西に桂川。舟で荷物を運べる水路が、南で淀川につながる。</li><li><b>平地</b>都があるのは山の斜面ではなく、二つの川の間の広い平地。家や役所を建て、道を通す場所をとれる。</li><li><b>山</b>北・東・西に山が近い。もし近くの山から木を運ぶなら、運ぶ距離は短い。南は開けているので、町から南へも行き来できる。</li></ul><p class="sm">川に近く、建物を並べられる平地が、山の間に広がっていた。これが、都をつくるうえでこの土地が持っていた利点だ。</p><button class="clues" style="border:0" id="rs"><span style="border-bottom:1px solid var(--ink);padding:10px 2px">候補を選び直す</span></button>`;
+  const n=3-R.seen.size,msg=R.site===null?"地図で候補①〜⑤から一つ選ぼう。":n?`あと${n}つの手がかりを読むと答えを確認できるよ。`:"手がかりを読んだよ。答えを確認しよう。";
+  return `<div class="ch">はじめに</div><h2 class="mi">自分ならどこに都をつくる？</h2><p>794年、あなたが都の場所を選ぶとしたら？ 地図の①〜⑤は、地形を比べるために選んだ五つの地点だ。地図で一つ選ぼう。</p><div class="clues">${["川に近い","平らな土地が広い","山が近い"].map((l,i)=>`<button data-clue="${i}" aria-pressed="${R.clue===i}" class="${R.seen.has(i)?"seen":""}">${l}</button>`).join("")}</div><div class="obs" role="status">${R.clue>=0&&R.site!==null?TER[R.site][R.clue]:"川・平地・山のボタンを押すと、場所を選ぶ手がかりが読めるよ。"}</div><p class="sm">${msg}</p><button class="ok" id="ok" ${R.site!==null&&R.seen.size===3?"":"disabled"}>平安京の場所を確認する</button>`}
+ return `<div class="ch">${pg+1} / 6</div><h2 class="mi">${d.t}</h2>${d.p.map(x=>`<p>${x}</p>`).join("")}`}
+function readHTML(){const d=PGS[R.pg];return `<div class="rdtop"><span class="kick">第1回　読み物　約10分</span><div class="pips">${PGS.map((x,i)=>`<button data-pg="${i}" aria-label="${i+1}ページ ${x.t}" ${i===R.pg?'aria-current="step"':""} class="${i<R.pg?"done":""}">${i+1}</button>`).join("")}</div></div><div class="rdbody"><figure class="fig"><div class="box">${figHTML(R.pg)}</div><figcaption>${R.pg===0?(R.rev?"二つの都の位置関係を示す模式図。":"緑は山地、うすい黄色は平地、青は川や湖・海。位置関係を示す模式図です。"):d.cap}</figcaption></figure><div class="tx">${txHTML(R.pg)}</div></div><div class="rdnav"><button id="pv" ${R.pg?"":"disabled"}>← 前のページ</button><span>${R.pg+1} / 6</span>${R.pg<5?'<button class="nx" id="nx">次のページ →</button>':`<a class="nx" target="_blank" rel="noopener" href="${BASE}?lesson=capital&page=6">クイズは今のサイトで →</a>`}</div>`}
+function readDraw(anim){m.className="rd";if(anim){m.style.animation="none";void m.offsetWidth;m.style.animation=""}m.innerHTML=readHTML();readWire()}
+function readWire(){const go=n=>{R.pg=n;readDraw(true)};
+ m.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>go(+b.dataset.pg));
+ const pv=$("#pv"),nx=$("#nx");pv&&(pv.onclick=()=>go(R.pg-1));nx&&(nx.onclick=()=>go(R.pg+1));
+ m.querySelectorAll(".sp").forEach(g=>{const f=()=>{R.site=+g.dataset.site;R.seen=new Set();R.clue=-1;R.rev=false;readDraw(false)};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+ m.querySelectorAll("[data-clue]").forEach(b=>b.onclick=()=>{if(R.site===null){const o=m.querySelector(".obs");o.textContent="先に、地図で候補①〜⑤から一つ選ぼう。";return}R.clue=+b.dataset.clue;R.seen.add(R.clue);readDraw(false)});
+ if(R.pg===0&&R.clue>=0&&R.site!==null&&!R.rev)m.querySelector(`.tr[data-t="${R.clue}"]`)?.classList.add("on");
+ $("#ok")&&($("#ok").onclick=()=>{R.rev=true;readDraw(false)});$("#rs")&&($("#rs").onclick=()=>{R={pg:0,site:null,seen:new Set(),clue:-1,rev:false};readDraw(false)})}
+let tab=0,cur="home";
+const V={
+home:()=>`<div class="hero mi"><h1 class="vt">朝十分、<br><span>京都</span>を知る。</h1><p class="lead">知ってから行くと、見える景色が変わる。</p></div><nav class="menu">
+<button class="row main" data-go="lessons"><span class="no tg" style="visibility:hidden" aria-hidden="true">おまけ</span><span><b class="mi">教材を読む</b><small>朝の10分・全20回</small></span><span class="ar">→</span></button>
+<button class="row" data-go="columns"><span class="no tg">おまけ</span><span><b class="mi" style="font-size:clamp(20px,3.6vmin,32px)">そもそも、なんで？</b><small>2〜3分のコラム</small></span><span class="ar">→</span></button>
+<button class="row" data-go="world"><span class="no tg">おまけ</span><span><b class="mi" style="font-size:clamp(20px,3.6vmin,32px)">世界遺産の地図</b><small>京都の17か所</small></span>${THUMB}</button></nav>`,
+lessons:()=>{const [,a,b]=G[tab],n=b-a;return `<div class="tabs mi">${G.map((g,i)=>`<button data-tab="${i}" aria-pressed="${i===tab}">${g[0]}</button>`).join("")}</div><div class="grid ${n<=4?"r1":""}">${L.slice(a,b).map((x,i)=>{const k=a+i+1;if(k===1)return `<button class="c" data-read="1">${k>=9&&k<=14?'<span class="hk mi">ポス<br>ター</span>':""}<span class="n mi">${String(k).padStart(2,"0")}</span><span><span class="ty">${x[2]} ・ 試作ページ</span><br><strong>${x[3]}</strong></span></button>`;return lk("?lesson="+x[0],"c",`${k>=9&&k<=14?'<span class="hk mi">ポス<br>ター</span>':""}<span class="n mi">${String(k).padStart(2,"0")}</span><span><span class="ty">${x[2]}</span><br><strong>${x[3]}</strong></span>`)}).join("")}</div>`},
+read:()=>readHTML(),
+columns:()=>`<div class="kick">そもそも、なんで？</div><div class="grid g3 r1">${[["torii","千本鳥居は、なんでそんなにたくさんあるの？"],["coin","10円玉に、なぜ平等院鳳凰堂？"],["pavilions","金閣は金色なのに、銀閣は銀色じゃないの？"]].map((c,i)=>lk("?column="+c[0],"c",`<span class="ty">2〜3分</span><strong>${c[1]}</strong>`)).join("")}</div><div class="foot"><span></span>${lk("?columns","go","コラム全21本を見る →")}</div>`,
+world:()=>`${mapHTML()}<div class="rt"><div class="kick">古都京都の文化財　17か所</div><ol class="sites">${PIN.map(q=>`<li>${q[1]}</li>`).join("")}</ol><div class="foot"><span></span>${lk("#lessons","go","今のサイトで見る →")}</div></div>`,
+about:()=>`<p class="about mi">京都を歩く前に、歴史や文化を自分のペースで読める事前学習サイトです。各回の最後に、読んだことを確かめる5問があります。</p>`};
+function draw(){m.className=cur==="home"?"home":cur==="world"?"worldv":cur==="read"?"rd":"";m.style.animation="none";void m.offsetWidth;m.style.animation="";m.innerHTML=V[cur]();
+ $("#back").style.visibility=cur==="home"?"hidden":"visible";
+ m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+ if(cur==="world")pinWire();if(cur==="read")readWire();
+ m.querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>{R={pg:0,site:null,seen:new Set(),clue:-1,rev:false};go("read")});
+ m.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;draw()})}
+function go(v){cur=v;draw()}
+$("#back").onclick=()=>go(cur==="read"?"lessons":"home");$("#logo").onclick=()=>go("home");$("#about").onclick=()=>go("about");
+draw();
+</script>
+</body>
+</html>
